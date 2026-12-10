@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5eee5">
+  <meta name="description" content="_kkkatalina_ — моментальный загар в Кагуле. Ровный бронзовый оттенок за 30 минут без солнца.">
+  <title>_kkkatalina_ — Spray Tan Artist · Cahul</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --cream:#f5eee5;--paper:#fffaf4;--sand:#e8d7c4;--tan:#c18a5b;--bronze:#9b6038;
+      --espresso:#332219;--muted:#806f62;--line:rgba(73,48,32,.13);--shadow:0 18px 50px rgba(67,43,27,.09);
+      --serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",Arial,sans-serif;
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--cream);color:var(--espresso);font-family:var(--sans);font-size:15px;line-height:1.65;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    button,input,textarea{font:inherit}
+    button,a{-webkit-tap-highlight-color:transparent}
+    .wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--bronze);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:24px;height:1px;background:currentColor}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.035em}
+    h1{font-size:clamp(56px,8vw,104px);line-height:.91;margin:24px 0}
+    h2{font-size:clamp(42px,5.4vw,68px);line-height:.98;margin:15px 0 18px}
+    h3{font-size:18px;line-height:1.3}
+    .muted{color:var(--muted)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:51px;padding:0 23px;border:1px solid transparent;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.025em;transition:transform .25s,background .25s,border-color .25s;cursor:pointer}
+    .btn:hover{transform:translateY(-3px)}
+    .btn-dark{background:var(--espresso);color:#fff9f1;box-shadow:0 9px 24px rgba(51,34,25,.16)}
+    .btn-dark:hover{background:var(--bronze)}
+    .btn-outline{border-color:rgba(51,34,25,.25);color:var(--espresso);background:transparent}
+    .btn-outline:hover{border-color:var(--bronze);background:rgba(193,138,91,.1)}
+    .btn-light{background:var(--paper);color:var(--espresso)}
+    .arrow{font-size:17px;line-height:1}
+    /* Header */
+    .header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:5}
+    .brand{font-size:20px;font-weight:800;letter-spacing:-.06em}
+    .brand small{display:block;font-size:9px;letter-spacing:.19em;color:var(--muted);font-weight:700;margin-top:-4px}
+    .nav{display:flex;align-items:center;gap:29px;font-size:11px;font-weight:700;color:#6e5b4d}
+    .nav a{transition:color .2s}.nav a:hover{color:var(--bronze)}
+    .header-cta{min-height:42px;padding:0 19px;font-size:11px}
+    /* Hero */
+    .hero{min-height:690px;padding:72px 0 82px;display:grid;grid-template-columns:1.03fr .97fr;gap:54px;align-items:center}
+    .hero-copy{padding:12px 0 25px}
+    .hero h1 span{color:var(--bronze);font-style:italic}
+    .hero-lead{max-width:480px;color:#766457;font-size:15px;line-height:1.85;margin:0 0 29px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-note{display:flex;align-items:center;gap:13px;margin-top:38px;color:var(--muted);font-size:11px}
+    .note-icon{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--bronze);font-size:17px}
+    .hero-visual{height:540px;position:relative}
+    .hero-frame{position:absolute;inset:0 28px 0 42px;border-radius:48% 48% 22px 22px;overflow:hidden;background:linear-gradient(145deg,#d8b99b,#a66e48 56%,#70452f)}
+    .hero-frame:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 65% 25%,rgba(255,236,208,.62),transparent 33%),linear-gradient(155deg,transparent 35%,rgba(55,31,19,.25))}
+    .hero-frame:after{content:"";position:absolute;width:70%;height:120%;left:12%;top:18%;border:1px solid rgba(255,245,230,.32);border-radius:50%;transform:rotate(18deg)}
+    .hero-art{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,248,237,.85);text-align:center;padding:40px}
+    .hero-art strong{font:italic 500 clamp(34px,5vw,58px)/.95 var(--serif);display:block}
+    .hero-art small{display:block;margin-top:15px;font-size:9px;letter-spacing:.24em;text-transform:uppercase}
+    .hero-stamp{position:absolute;right:0;bottom:44px;width:128px;height:128px;border-radius:50%;background:var(--paper);box-shadow:var(--shadow);display:grid;place-items:center;text-align:center;padding:16px;transform:rotate(8deg)}
+    .hero-stamp b{font:600 34px/.85 var(--serif);color:var(--bronze)}
+    .hero-stamp span{font-size:9px;line-height:1.3;letter-spacing:.12em;text-transform:uppercase}
+    .hero-tag{position:absolute;left:0;bottom:65px;background:var(--espresso);color:#fff6eb;padding:15px 20px;border-radius:4px 18px 18px 18px;font-size:10px;letter-spacing:.08em}
+    /* Shared sections */
+    section{padding:104px 0}
+    .section-head{max-width:620px;margin-bottom:43px}
+    .section-head p{max-width:470px;color:var(--muted);margin-bottom:0}
+    .center{text-align:center;margin-inline:auto}
+    .center .eyebrow:before{display:none}
+    /* Results */
+    .results{background:var(--paper)}
+    .result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .result-card{min-width:0}
+    .result-photo{height:300px;border-radius:18px;position:relative;overflow:hidden;background:linear-gradient(145deg,#ead6c0,#c18a5b)}
+    .result-photo.alt{background:linear-gradient(145deg,#e4c9ac,#9e6848)}
+    .result-photo.deep{background:linear-gradient(145deg,#d7b18e,#855337)}
+    .result-photo:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,245,229,.65),transparent 55%),linear-gradient(0deg,rgba(54,33,21,.12),transparent 50%)}
+    .photo-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;color:rgba(70,43,27,.72);text-align:center;padding:22px}
+    .photo-placeholder b{font:500 29px var(--serif)}
+    .photo-placeholder span{font-size:9px;letter-spacing:.14em;text-transform:uppercase;margin-top:5px}
+    .photo-label{position:absolute;left:14px;top:14px;padding:7px 11px;background:rgba(255,250,244,.88);border-radius:30px;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+    .result-card h3{margin:17px 0 5px;font:600 25px var(--serif)}
+    .result-card p{color:var(--muted);font-size:12px;margin:0}
+    .result-tip{margin-top:35px;padding:18px 22px;border:1px solid var(--line);border-radius:15px;display:flex;gap:14px;align-items:center;color:var(--muted);font-size:12px}
+    .result-tip b{color:var(--espresso)}
+    /* Services */
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .service{background:var(--paper);border:1px solid rgba(73,48,32,.07);border-radius:20px;padding:27px 25px 24px;display:flex;flex-direction:column;min-height:330px;box-shadow:0 8px 25px rgba(67,43,27,.035);transition:transform .25s,box-shadow .25s}
+    .service:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .service-num{font:italic 24px var(--serif);color:var(--tan)}
+    .service h3{font:600 29px/1.05 var(--serif);margin:23px 0 11px}
+    .service p{font-size:12px;color:var(--muted);line-height:1.75;min-height:64px}
+    .service-bottom{margin-top:auto;padding-top:20px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .price{font:600 25px var(--serif);white-space:nowrap}
+    .price small{font:700 9px var(--sans);letter-spacing:.12em;color:var(--muted)}
+    .service .btn{min-height:40px;padding:0 15px;font-size:10px}
+    .price-note{font-size:10px;color:var(--muted);margin-top:17px}
+    /* Guide */
+    .guide{background:#e9dbcb}
+    .guide-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}
+    .guide-intro{position:sticky;top:35px}
+    .guide-intro p{color:#776456;max-width:300px;font-size:13px}
+    .guide-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}
+    .tab{border:1px solid rgba(51,34,25,.2);background:transparent;color:var(--espresso);padding:11px 16px;border-radius:30px;font-size:11px;font-weight:800;cursor:pointer;transition:.2s}
+    .tab[aria-selected="true"]{background:var(--espresso);color:#fff8ef;border-color:var(--espresso)}
+    .guide-panel{background:var(--paper);border-radius:20px;padding:30px;min-height:270px;box-shadow:0 10px 30px rgba(67,43,27,.05)}
+    .guide-panel h3{font:600 30px var(--serif);margin-bottom:18px}
+    .guide-list{list-style:none;padding:0;margin:0;display:grid;gap:15px}
+    .guide-list li{display:flex;gap:12px;align-items:flex-start;color:#6f5c4e;font-size:12px}
+    .check{flex:0 0 23px;width:23px;height:23px;border-radius:50%;background:#efe1d1;color:var(--bronze);display:grid;place-items:center;font-size:12px;font-weight:800}
+    /* FAQ */
+    .faq-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:75px}
+    .faq-list{border-top:1px solid var(--line)}
+    .faq-item{border-bottom:1px solid var(--line)}
+    .faq-question{width:100%;background:none;border:0;padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left;color:var(--espresso);font-weight:800;font-size:13px;cursor:pointer}
+    .faq-question span:last-child{font:400 23px var(--serif);color:var(--bronze);transition:transform .2s}
+    .faq-answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s}
+    .faq-answer>div{overflow:hidden}
+    .faq-answer p{margin:0;padding:0 36px 20px 0;color:var(--muted);font-size:12px;line-height:1.8}
+    .faq-item.open .faq-answer{grid-template-rows:1fr}
+    .faq-item.open .faq-question span:last-child{transform:rotate(45deg)}
+    /* Contact */
+    .contact{background:var(--espresso);color:#fff5e9;position:relative;overflow:hidden}
+    .contact:before{content:"";position:absolute;width:550px;height:550px;border:1px solid rgba(232,215,196,.13);border-radius:50%;right:-160px;top:-230px}
+    .contact:after{content:"";position:absolute;width:350px;height:350px;border:1px solid rgba(232,215,196,.1);border-radius:50%;right:-60px;top:-130px}
+    .contact-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr .9fr;gap:80px;align-items:center}
+    .contact .eyebrow{color:#d5a77e}
+    .contact h2{font-size:clamp(48px,6vw,76px)}
+    .contact-copy>p{max-width:430px;color:#c8b6a6;font-size:13px}
+    .contact-details{display:flex;gap:25px;flex-wrap:wrap;margin-top:35px}
+    .contact-detail{font-size:11px;color:#d8c8b9}
+    .contact-detail b{display:block;color:#fff5e9;font-size:13px;margin-bottom:4px}
+    .request-card{background:var(--paper);color:var(--espresso);padding:29px;border-radius:22px;box-shadow:0 18px 55px rgba(0,0,0,.18)}
+    .request-card h3{font:600 31px var(--serif);margin-bottom:5px}
+    .request-card>p{font-size:11px;color:var(--muted);margin-bottom:22px}
+    .field{display:grid;gap:6px;margin-bottom:13px}
+    .field label{font-size:10px;font-weight:800;color:#705c4e}
+    .field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:11px;background:#fffdf9;padding:12px 13px;color:var(--espresso);outline:none;font-size:12px;min-width:0}
+    .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--tan);box-shadow:0 0 0 3px rgba(193,138,91,.12)}
+    .field textarea{resize:vertical;min-height:75px}
+    .request-card .btn{width:100%;margin-top:5px}
+    .form-hint{font-size:9px!important;text-align:center;margin:11px 0 0!important;color:#8b7b6e!important}
+    .insta-link{display:inline-flex;align-items:center;gap:9px;margin-top:17px;color:#e8c6a6;font-size:12px;font-weight:800}
+    footer{padding:22px 0;background:#281a13;color:#a99584;font-size:10px}
+    .footer-inner{display:flex;justify-content:space-between;gap:15px;align-items:center}
+    .footer-brand{color:#fff0df;font-weight:800;letter-spacing:-.04em}
+    /* Scroll reveal */
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    @media(max-width:850px){
+      .nav{gap:15px}.nav a:nth-child(2),.nav a:nth-child(3){display:none}
+      .hero{min-height:auto;grid-template-columns:1fr .85fr;gap:20px;padding:62px 0}
+      .hero-visual{height:440px}.hero-frame{inset:0 12px 0 12px}.hero-stamp{width:105px;height:105px;right:-5px}.hero-tag{left:-8px}
+      .guide-layout,.faq-layout{gap:35px}.contact-inner{gap:35px}
+    }
+    @media(max-width:640px){
+      body{font-size:14px}.wrap{width:min(100% - 32px,480px)}
+      .header{height:70px}.brand{font-size:19px}.nav{display:none}.header-cta{min-height:40px;padding:0 15px}
+      .hero{display:flex;flex-direction:column;align-items:stretch;gap:27px;padding:50px 0 58px}
+      .hero-copy{padding:0}.hero h1{font-size:clamp(57px,16vw,78px);margin:20px 0}
+      .hero-lead{font-size:13px;max-width:390px}
+      .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.hero-actions .btn{padding:0 10px;min-height:48px;font-size:10px}
+      .hero-note{margin-top:22px;font-size:10px}
+      .hero-visual{height:390px;width:min(100%,390px);margin-inline:auto}
+      .hero-frame{inset:0 20px 0 20px;border-radius:48% 48% 18px 18px}
+      .hero-stamp{right:0;bottom:26px;width:94px;height:94px}.hero-stamp b{font-size:28px}.hero-tag{bottom:42px;left:0;padding:12px 14px;font-size:9px}
+      section{padding:72px 0}.section-head{margin-bottom:30px}.section-head p{font-size:12px}
+      h2{font-size:48px}
+      .result-grid{grid-template-columns:1fr;gap:25px}
+      .result-photo{height:310px}
+      .result-card h3{font-size:27px}
+      .result-tip{align-items:flex-start;font-size:11px;padding:15px}
+      .services-grid{grid-template-columns:1fr;gap:12px}
+      .service{min-height:0;padding:23px}.service h3{margin:16px 0 8px}.service p{min-height:0;margin-bottom:20px}
+      .guide-layout,.faq-layout{grid-template-columns:1fr;gap:24px}
+      .guide-intro{position:static}.guide-intro p{max-width:420px}
+      .guide-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+      .tab{padding:10px 5px;font-size:9px}
+      .guide-panel{padding:23px 20px;min-height:0}.guide-panel h3{font-size:27px}
+      .faq-layout{gap:12px}.faq-question{padding:19px 0;font-size:12px}
+      .contact-inner{grid-template-columns:1fr;gap:32px}
+      .contact h2{font-size:57px}.contact-copy>p{font-size:12px}
+      .contact-details{margin-top:22px;gap:18px}
+      .request-card{padding:23px 19px}
+      .footer-inner{align-items:flex-start;flex-direction:column;gap:6px}
+    }
+  </style>
+</head>
+<body>
+  <header class="header wrap">
+    <a class="brand" href="#top" aria-label="_kkkatalina_ — на главную">_kkkatalina_<small>SPRAY TAN ARTIST · CAHUL</small></a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#result">Результат</a><a href="#services">Услуги</a><a href="#guide">Памятка</a><a href="#faq">Вопросы</a>
+    </nav>
+    <a class="btn btn-dark header-cta" href="#contact">Записаться <span class="arrow">↗</span></a>
+  </header>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div class="hero-copy reveal">
+        <span class="eyebrow">Моментальный загар · Кагул</span>
+        <h1>Твой оттенок.<br><span>Твоё солнце.</span></h1>
+        <p class="hero-lead">Естественный бронзовый тон всего за 30 минут. Без солнечных лучей, без солярия и без нежелательного оранжевого подтона. Оттенок, который гармонирует именно с твоей кожей.</p>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="#contact">Записаться <span class="arrow">↗</span></a>
+          <a class="btn btn-outline" href="#guide">Подготовка к сеансу</a>
+        </div>
+        <div class="hero-note"><span class="note-icon">✧</span><span><b>bronz instant în 30 min</b><br>Тёплый оттенок и уверенность в каждом образе</span></div>
+      </div>
+      <div class="hero-visual reveal" aria-label="Декоративный бронзовый визуал">
+        <div class="hero-frame"><div class="hero-art"><div><strong>sun-kissed<br>skin</strong><small>your glow moment</small></div></div></div>
+        <div class="hero-tag">01 / YOUR GLOW ERA</div>
+        <div class="hero-stamp"><div><b>30′</b><span>до нового<br>оттенка</span></div></div>
+      </div>
+    </div>
+
+    <section class="results" id="result">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Твой результат</span>
+          <h2>Эффект отпуска.<br><i>Без отпуска.</i></h2>
+          <p>Красивый загар не должен выглядеть искусственно. Важны подходящий оттенок, равномерное нанесение и правильный уход.</p>
+        </div>
+        <div class="result-grid">
+          <article class="result-card reveal">
+            <div class="result-photo"><span class="photo-label">01 · оттенок</span><div class="photo-placeholder"><b>Твоё фото здесь</b><span>замени блок на фото результата</span></div></div>
+            <h3>Под тон кожи</h3><p>Оттенок подбирается так, чтобы выглядеть гармонично и естественно.</p>
+          </article>
+          <article class="result-card reveal">
+            <div class="result-photo alt"><span class="photo-label">02 · равномерность</span><div class="photo-placeholder"><b>Твоё фото здесь</b><span>замени блок на фото результата</span></div></div>
+            <h3>Ровный тон</h3><p>Аккуратное нанесение помогает получить цельный оттенок без резких переходов.</p>
+          </article>
+          <article class="result-card reveal">
+            <div class="result-photo deep"><span class="photo-label">03 · glow</span><div class="photo-placeholder"><b>Твоё фото здесь</b><span>замени блок на фото результата</span></div></div>
+            <h3>Отпуск за полчаса</h3><p>Мягкое бронзовое сияние для повседневных образов и особенных событий.</p>
+          </article>
+        </div>
+        <div class="result-tip reveal"><span class="note-icon">✦</span><span><b>Важно:</b> итоговый оттенок проявляется постепенно и зависит от исходного тона кожи, состава и соблюдения рекомендаций по уходу.</span></div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Услуги и стоимость</span>
+          <h2>Выбери свой<br><i>bronze mood.</i></h2>
+          <p>Подбери формат процедуры. Стоимость указана как поле для заполнения перед публикацией.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service reveal">
+            <span class="service-num">01 / CLASSIC</span>
+            <h3>Моментальный загар</h3>
+            <p>Естественный оттенок на каждый день. Подбор глубины цвета под тон кожи и желаемый результат.</p>
+            <div class="service-bottom"><div class="price">___ <small>MDL</small></div><a class="btn btn-outline" href="#contact" data-service="Базовый моментальный загар">Выбрать ↗</a></div>
+          </article>
+          <article class="service reveal">
+            <span class="service-num">02 / EXPRESS</span>
+            <h3>Глубокий оттенок</h3>
+            <p>Более насыщенный бронзовый эффект. Подходящий вариант, если хочется заметнее подчеркнуть загар.</p>
+            <div class="service-bottom"><div class="price">___ <small>MDL</small></div><a class="btn btn-outline" href="#contact" data-service="Экспресс / глубокий оттенок">Выбрать ↗</a></div>
+          </article>
+          <article class="service reveal">
+            <span class="service-num">03 / CARE</span>
+            <h3>Дополнительный уход</h3>
+            <p>Дополнительные опции и рекомендации по уходу за кожей для более аккуратного результата.</p>
+            <div class="service-bottom"><div class="price">___ <small>MDL</small></div><a class="btn btn-outline" href="#contact" data-service="Уход / дополнительная опция">Выбрать ↗</a></div>
+          </article>
+        </div>
+        <p class="price-note">* Заполни актуальные цены вместо прочерков перед размещением сайта.</p>
+      </div>
+    </section>
+
+    <section class="guide" id="guide">
+      <div class="wrap guide-layout">
+        <div class="guide-intro reveal">
+          <span class="eyebrow">Небольшая памятка</span>
+          <h2>Подготовка —<br><i>половина glow.</i></h2>
+          <p>Несколько простых шагов помогут оттенку лечь ровнее и проявиться красиво.</p>
+        </div>
+        <div class="reveal">
+          <div class="guide-tabs" role="tablist" aria-label="Рекомендации к процедуре">
+            <button class="tab" role="tab" aria-selected="true" aria-controls="guide-before" id="tab-before">За 24 часа</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="guide-visit" id="tab-visit">На процедуру</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="guide-after" id="tab-after">После сеанса</button>
+          </div>
+          <div class="guide-panel" id="guide-before" role="tabpanel" aria-labelledby="tab-before">
+            <h3>Подготовь кожу заранее</h3>
+            <ul class="guide-list">
+              <li><span class="check">✓</span><span>Сделай мягкое отшелушивание кожи, уделяя внимание сухим участкам.</span></li>
+              <li><span class="check">✓</span><span>Если планируешь депиляцию или бритьё, лучше завершить это заранее, примерно за сутки.</span></li>
+              <li><span class="check">✓</span><span>Не наноси жирные кремы, масла, дезодорант и парфюм непосредственно перед процедурой.</span></li>
+              <li><span class="check">✓</span><span>Кожа должна быть чистой и сухой, без остатков косметики.</span></li>
+            </ul>
+          </div>
+          <div class="guide-panel" id="guide-visit" role="tabpanel" aria-labelledby="tab-visit" hidden>
+            <h3>Что надеть с собой</h3>
+            <ul class="guide-list">
+              <li><span class="check">✓</span><span>Выбирай свободную тёмную одежду, которая не будет плотно прилегать к коже.</span></li>
+              <li><span class="check">✓</span><span>Лучше подойдут свободное платье, широкие брюки или мягкий комплект.</span></li>
+              <li><span class="check">✓</span><span>Возьми открытую обувь или шлёпанцы, чтобы не задевать кожу после нанесения.</span></li>
+              <li><span class="check">✓</span><span>Украшения и тесные аксессуары лучше оставить дома на время процедуры.</span></li>
+            </ul>
+          </div>
+          <div class="guide-panel" id="guide-after" role="tabpanel" aria-labelledby="tab-after" hidden>
+            <h3>Первый душ и уход</h3>
+            <ul class="guide-list">
+              <li><span class="check">✓</span><span>Первый душ принимай строго в то время, которое мастер укажет для использованного состава.</span></li>
+              <li><span class="check">✓</span><span>Смывай состав тёплой водой без мочалки и агрессивных средств, пока вода не станет чистой.</span></li>
+              <li><span class="check">✓</span><span>После душа кожу лучше аккуратно промокнуть полотенцем, не растирать.</span></li>
+              <li><span class="check">✓</span><span>Поддерживай увлажнение кожи и избегай скрабов, чтобы оттенок сходил равномерно.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap faq-layout">
+        <div class="section-head reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2>Частые<br><i>вопросы.</i></h2>
+          <p>Коротко о том, что обычно хочется узнать перед первой процедурой.</p>
+        </div>
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"><span>Подойдёт ли загар для очень светлой кожи?</span><span>+</span></button>
+            <div class="faq-answer"><div><p>Да, оттенок можно подобрать и для светлой кожи. Лучше начать с мягкого естественного тона и обсудить желаемую глубину цвета с мастером.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"><span>Будет ли состав пачкать одежду?</span><span>+</span></button>
+            <div class="faq-answer"><div><p>До первого душа на одежде могут оставаться следы от косметического состава. Поэтому рекомендуются свободные вещи тёмного цвета. После смывания следуй индивидуальным рекомендациям мастера.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"><span>Сколько держится эффект?</span><span>+</span></button>
+            <div class="faq-answer"><div><p>Обычно оттенок сохраняется несколько дней и постепенно сходит по мере обновления кожи. Продолжительность зависит от особенностей кожи и домашнего ухода.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"><span>Это безопаснее, чем загорать на солнце?</span><span>+</span></button>
+            <div class="faq-answer"><div><p>Моментальный загар не требует намеренного воздействия ультрафиолета. Но это не солнцезащита: после процедуры кожа всё равно нуждается в SPF. При чувствительности или сомнениях заранее обсуди состав с мастером.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false"><span>Когда можно смывать загар?</span><span>+</span></button>
+            <div class="faq-answer"><div><p>Время первого душа зависит от конкретного состава и желаемого оттенка. Мастер подскажет точный интервал после процедуры, не ориентируйся на универсальное время из интернета.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-inner">
+        <div class="contact-copy reveal">
+          <span class="eyebrow">Запись и контакты</span>
+          <h2>Пора добавить<br><i>немного солнца.</i></h2>
+          <p>Хочешь подобрать оттенок или узнать свободное время? Напиши мастеру в Instagram. Работаю в Кагуле.</p>
+          <div class="contact-details">
+            <div class="contact-detail"><b>Локация</b>Кагул, Молдова</div>
+            <div class="contact-detail"><b>Профиль</b>@_kkkatalina_</div>
+            <div class="contact-detail"><b>Формат</b>Spray Tan · около 30 минут</div>
+          </div>
+          <a class="insta-link" href="https://www.instagram.com/_kkkatalina_/" target="_blank" rel="noopener noreferrer">Instagram @_kkkatalina_ <span class="arrow">↗</span></a>
+        </div>
+        <div class="request-card reveal">
+          <h3>Оставить заявку</h3>
+          <p>Заполни пару полей — сайт подготовит сообщение для Instagram.</p>
+          <form id="booking-form">
+            <div class="field"><label for="client-name">Как к тебе обращаться?</label><input id="client-name" name="name" type="text" placeholder="Твоё имя" autocomplete="name" required></div>
+            <div class="field"><label for="service-choice">Какая услуга интересует?</label>
+              <select id="service-choice" name="service">
+                <option value="Моментальный загар">Моментальный загар</option>
+                <option value="Экспресс / глубокий оттенок">Экспресс / глубокий оттенок</option>
+                <option value="Уход / дополнительная опция">Уход / дополнительная опция</option>
+                <option value="Хочу консультацию по оттенку">Нужна консультация</option>
+              </select>
+            </div>
+            <div class="field"><label for="client-note">Пожелания (необязательно)</label><textarea id="client-note" name="note" placeholder="Например, хочу записаться на этой неделе"></textarea></div>
+            <button class="btn btn-dark" type="submit">Скопировать сообщение <span class="arrow">↗</span></button>
+            <p class="form-hint" id="form-status" aria-live="polite">Сообщение скопируется. Затем откроется Instagram.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner"><span class="footer-brand">_kkkatalina_ · SPRAY TAN ARTIST</span><span>bronz instant în 30 min · Cahul</span><span>© <span id="year"></span></span></div>
+  </footer>
+
+  <script>
+    // Reveal animations, with a fallback for browsers without IntersectionObserver.
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add('visible'));
+    }
+
+    // Guide tabs.
+    const tabs = [...document.querySelectorAll('.tab')];
+    const panels = [...document.querySelectorAll('.guide-panel')];
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((item, i) => item.setAttribute('aria-selected', String(i === index)));
+        panels.forEach((panel, i) => panel.hidden = i !== index);
+      });
+      tab.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        const direction = event.key === 'ArrowRight' ? 1 : -1;
+        const next = (index + direction + tabs.length) % tabs.length;
+        tabs[next].focus();
+        tabs[next].click();
+      });
+    });
+
+    // FAQ accordion: keep one answer open at a time.
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.closest('.faq-item');
+        const shouldOpen = !item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(other => {
+          other.classList.remove('open');
+          other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+        });
+        if (shouldOpen) {
+          item.classList.add('open');
+          button.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // Service buttons preselect the matching option in the request form.
+    document.querySelectorAll('[data-service]').forEach(link => {
+      link.addEventListener('click', () => {
+        const select = document.getElementById('service-choice');
+        const option = [...select.options].find(item => item.value === link.dataset.service);
+        if (option) select.value = option.value;
+      });
+    });
+
+    // No backend is implied: compose a ready-to-send Instagram message.
+    document.getElementById('booking-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const name = document.getElementById('client-name').value.trim();
+      const service = document.getElementById('service-choice').value;
+      const note = document.getElementById('client-note').value.trim();
+      const message = `Здравствуйте! Меня зовут ${name}. Хочу записаться на: ${service}.${note ? ` Пожелания: ${note}` : ''} Подскажите, пожалуйста, свободное время.`;
+      const status = document.getElementById('form-status');
+      try {
+        await navigator.clipboard.writeText(message);
+        status.textContent = 'Готово! Сообщение скопировано. Открываю Instagram…';
+      } catch (error) {
+        status.textContent = 'Не удалось скопировать автоматически. Открываю Instagram — можно написать вручную.';
+      }
+      window.open('https://www.instagram.com/_kkkatalina_/', '_blank', 'noopener,noreferrer');
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
